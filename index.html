@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!-- Prevents iPad from zooming in when tapping inputs -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Safety Net Program - Owner Participation Agreement</title>
+<style>
+    :root {
+        --prc-blue: #254F71;
+        --prc-peach: #EE835E;
+        --bg-color: #254F71; /* Swapped to PRC Blue */
+        --surface-color: #1e1e1e;
+        --input-bg: #2a2a2a;
+        --text-light: #e0e0e0;
+        --text-white: #ffffff;
+    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; margin: 0; padding: 20px; background-color: var(--bg-color); color: var(--text-light); }
+    .container { max-width: 850px; margin: auto; background: var(--surface-color); padding: 40px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+    
+    h1, h2 { text-align: center; color: var(--text-white); }
+    h1 { font-size: 26px; margin-bottom: 5px; color: var(--prc-peach); }
+    h2 { font-size: 20px; margin-top: 0; color: #ccc; margin-bottom: 30px;}
+    
+    h3 { font-size: 20px; border-bottom: 2px solid var(--prc-blue); padding-bottom: 5px; margin-top: 40px; text-align: left; color: var(--prc-peach); }
+    h4 { text-align: left; border-left: 4px solid var(--prc-peach); padding-left: 10px; margin-top: 25px; color: #ccc;}
+    
+    p { margin-bottom: 10px; color: #ccc; }
+    ul { margin-top: 10px; padding-left: 25px; color: #ccc; }
+    li { margin-bottom: 8px; }
+    
+    .form-group { margin-bottom: 15px; }
+    label { font-weight: bold; font-size: 14px; color: var(--text-light); }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"] {
+        width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #444; border-radius: 6px; margin-top: 5px; font-size: 16px;
+        background-color: var(--input-bg); color: var(--text-white); transition: border 0.3s;
+    }
+    input:focus { border-color: var(--prc-peach); outline: none; }
+    
+    .inline-group { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 10px; }
+    .inline-group > div { flex: 1; min-width: 200px; }
+    .checkbox-group { display: flex; align-items: center; gap: 10px; margin-top: 5px; color: #bbb; }
+    .checkbox-group input[type="checkbox"], .checkbox-group input[type="radio"] { width: 22px; height: 22px; cursor: pointer; accent-color: var(--prc-peach); }
+    
+    .highlight { background-color: rgba(238, 131, 94, 0.15); padding: 5px 10px; border-left: 4px solid var(--prc-peach); font-style: italic; border-radius: 4px; }
+    .inline-text-input { display: inline-block; width: auto; border: none; border-bottom: 2px solid var(--prc-peach); border-radius: 0; padding: 2px 5px; margin: 0 5px; background: transparent; color: white; text-align: center; }
+    
+    .signature-container { margin-top: 20px; }
+    .signature-pad { border: 2px dashed #555; width: 100%; height: 150px; background: #e0e0e0; cursor: crosshair; touch-action: none; border-radius: 6px; }
+    .btn-clear { margin-top: 8px; padding: 10px 15px; cursor: pointer; background-color: #333; color: white; border: 1px solid #555; border-radius: 6px; font-size: 14px; transition: 0.2s;}
+    .btn-clear:hover { background-color: #444; }
+    
+    .btn-submit { display: block; width: 100%; padding: 18px; font-size: 20px; background-color: var(--prc-blue); color: white; border: 1px solid #487396; border-radius: 8px; margin-top: 40px; cursor: pointer; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3);}
+    .btn-submit:hover { background-color: #1a3a55; box-shadow: 0 4px 15px rgba(238, 131, 94, 0.4); }
+    
+    .signatures { display: flex; gap: 40px; flex-wrap: wrap; margin-top: 20px; }
+    .sig-box { flex: 1; min-width: 300px; background: #222; padding: 20px; border-radius: 8px; border: 1px solid #333; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Spartanburg County Pet Resource Center</h1>
+    <h2>Safety Net Program – Owner Participation Agreement</h2>
+    
+    <form id="ownerForm">
+        <h3>Purpose of Agreement</h3>
+        <p>This Agreement establishes the terms under which the Pet Resource Center Name ("the PRC") will provide temporary support for the pet(s) listed below, in an effort to prevent permanent surrender due to the pet owner's temporary hardship.</p>
+
+        <h3>Owner & Pet Information</h3>
+        <div class="inline-group">
+            <div><label>Owner Name:</label><input type="text" id="owner_name" required></div>
+        </div>
+        <div class="inline-group">
+            <div><label>Phone:</label><input type="tel" id="phone" required></div>
+            <div><label>Email:</label><input type="email" id="email"></div>
+        </div>
+        <div class="form-group">
+            <label>Current Address:</label><input type="text" id="address" required>
+        </div>
+        <div class="form-group">
+            <label>Drivers License Number:</label><input type="text" id="dl_number">
+        </div>
+        
+        <div id="pets">
+            <!-- Pet 1 -->
+            <h4>Pet 1:</h4>
+            <div class="inline-group">
+                <div><label>Name:</label><input type="text" id="pet1_name"></div>
+                <div><label>Breed/Species:</label><input type="text" id="pet1_breed"></div>
+            </div>
+            <div class="inline-group">
+                <div><label>Age:</label><input type="text" id="pet1_age"></div>
+                <div class="checkbox-group" style="padding-top:25px;">
+                    <label style="margin-right:10px;">Sex:</label>
+                    <input type="radio" name="pet1_sex" value="M"> M
+                    <input type="radio" name="pet1_sex" value="F"> F
+                    <input type="checkbox" id="pet1_spayed" style="margin-left:15px;"> <label>Spayed/Neutered</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Microchip #:</label><input type="text" id="pet1_microchip">
+            </div>
+            <div class="form-group">
+                <label>Known Medical Conditions or Medications:</label><input type="text" id="pet1_meds">
+            </div>
+            <div class="form-group">
+                <label>Behavioral Concerns (if any):</label><input type="text" id="pet1_behavior">
+            </div>
+
+            <!-- Pet 2 -->
+            <h4>Pet 2:</h4>
+            <div class="inline-group">
+                <div><label>Name:</label><input type="text" id="pet2_name"></div>
+                <div><label>Breed/Species:</label><input type="text" id="pet2_breed"></div>
+            </div>
+            <div class="inline-group">
+                <div><label>Age:</label><input type="text" id="pet2_age"></div>
+                <div class="checkbox-group" style="padding-top:25px;">
+                    <label style="margin-right:10px;">Sex:</label>
+                    <input type="radio" name="pet2_sex" value="M"> M
+                    <input type="radio" name="pet2_sex" value="F"> F
+                    <input type="checkbox" id="pet2_spayed" style="margin-left:15px;"> <label>Spayed/Neutered</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Microchip #:</label><input type="text" id="pet2_microchip">
+            </div>
+            <div class="form-group">
+                <label>Known Medical Conditions or Medications:</label><input type="text" id="pet2_meds">
+            </div>
+            <div class="form-group">
+                <label>Behavioral Concerns (if any):</label><input type="text" id="pet2_behavior">
+            </div>
+
+            <!-- Pet 3 -->
+            <h4>Pet 3:</h4>
+            <div class="inline-group">
+                <div><label>Name:</label><input type="text" id="pet3_name"></div>
+                <div><label>Breed/Species:</label><input type="text" id="pet3_breed"></div>
+            </div>
+            <div class="inline-group">
+                <div><label>Age:</label><input type="text" id="pet3_age"></div>
+                <div class="checkbox-group" style="padding-top:25px;">
+                    <label style="margin-right:10px;">Sex:</label>
+                    <input type="radio" name="pet3_sex" value="M"> M
+                    <input type="radio" name="pet3_sex" value="F"> F
+                    <input type="checkbox" id="pet3_spayed" style="margin-left:15px;"> <label>Spayed/Neutered</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Microchip #:</label><input type="text" id="pet3_microchip">
+            </div>
+            <div class="form-group">
+                <label>Known Medical Conditions or Medications:</label><input type="text" id="pet3_meds">
+            </div>
+            <div class="form-group">
+                <label>Behavioral Concerns (if any):</label><input type="text" id="pet3_behavior">
+            </div>
+        </div>
+
+        <h3>Eligibility & Intake Guidelines</h3>
+        <p>To participate in the Safety Net Program, the Owner must:</p>
+        <ul>
+            <li>Be experiencing a verifiable temporary crisis (e.g., hospitalization, housing insecurity, domestic violence, displacement).</li>
+            <li>Intend to reclaim the pet(s) once their situation stabilizes.</li>
+            <li>Provide accurate and current information about their pet(s).</li>
+            <li>Demonstrate ongoing communication with the Center.</li>
+            <li>Owner must agree to having the pet(s) spayed/neutered and microchipped by the Pet Resource Center if the pet(s) are not already.</li>
+        </ul>
+
+        <h3>Services Provided by the Center</h3>
+        <p>The PRC may provide any or all of the following based on assessment, need, and resource availability:</p>
+        <ul>
+            <li>Short-term foster placement (up to 30 days unless extended).</li>
+            <li>Emergency pet food and supplies.</li>
+            <li>Financial assistance for limited veterinary care.</li>
+            <li>Behavioral/training support.</li>
+            <li>Transportation to foster or boarding locations.</li>
+            <li>Referral to other services (housing, social support, etc.).</li>
+        </ul>
+        
+        <div class="form-group" style="margin-top: 20px;">
+            <label>Requested services (checked by Center staff):</label>
+            <div class="inline-group" style="margin-top: 10px;">
+                <div class="checkbox-group"><input type="checkbox" id="service_foster"> <label>Foster care</label></div>
+                <div class="checkbox-group"><input type="checkbox" id="service_vet"> <label>Vet assistance</label></div>
+                <div class="checkbox-group"><input type="checkbox" id="service_food"> <label>Food/supplies</label></div>
+                <div class="checkbox-group"><input type="checkbox" id="service_behavior"> <label>Behavior support</label></div>
+            </div>
+            <div class="inline-group">
+                <div class="checkbox-group"><input type="checkbox" id="service_other_check"> <label>Other:</label> <input type="text" id="service_other" class="inline-text-input" style="width: 250px;"></div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Agreed-upon fees or costs:</label><input type="text" id="fees">
+        </div>
+
+        <h3>Owner Responsibilities</h3>
+        <ul>
+            <li>Maintain weekly contact with the Center (via phone or email).</li>
+            <li>Alert the Center within 48 hours of any change in their situation.</li>
+            <li>Reclaim their pet(s) by the agreed-upon date or request an extension before the deadline.</li>
+            <li>Provide proof of identification and any relevant documentation (e.g., veterinary records).</li>
+            <li>Be respectful to staff, foster caregivers, and volunteers.</li>
+        </ul>
+        <p>Failure to maintain communication for two consecutive weeks may result in a presumption of abandonment.</p>
+
+        <h3>Duration of Care</h3>
+        <div class="inline-group">
+            <div><label>Start Date of Services:</label><input type="date" id="start_date"></div>
+            <div><label>Expected Reunification Date:</label><input type="date" id="end_date"></div>
+        </div>
+        <p>Maximum Duration: 30 days (extensions possible upon review)</p>
+        <p class="highlight">If an extension is needed, the Owner must submit a written request and documentation at least 7 days before the original end date.</p>
+
+        <h3>Foster Care & Medical Treatment Guidelines</h3>
+        <ul>
+            <li>The PRC will place the pet(s) in a foster home, facility, or boarding facility as available.</li>
+            <li>Foster caregivers are not permitted to transfer ownership or adopt the pet.</li>
+            <li>The PRC will provide basic medical care (vaccinations, deworming, etc.), and may consult with the Owner before major procedures, unless immediate treatment is necessary for the pet’s wellbeing.</li>
+        </ul>
+        <p style="line-height: 2;">
+            I authorize the Pet Resource Center to make urgent medical decisions in my absence that cost up to
+            $ <input type="number" id="medical_cost_limit" class="inline-text-input" style="width: 100px;">.
+            I understand that my pet may be subject to humane euthanasia in the event that the agree upon cost limit would be exceeded. I agree to pay the agreed-upon cost for urgent medical decisions at time of reunification.
+        </p>
+        <div class="form-group highlight" style="display: flex; align-items: center; gap: 10px; margin-top:20px; width:fit-content;">
+            <label style="color:var(--prc-peach); font-size:16px;">Owner Initials:</label>
+            <input type="text" id="owner_initials" class="inline-text-input" style="width: 80px; font-size:18px;">
+        </div>
+
+        <h3>Reunification Process</h3>
+        <p>The PRC will coordinate with the Owner to schedule reunification. Upon pickup, the Owner must:</p>
+        <ul>
+            <li>Provide a valid photo ID.</li>
+            <li>Sign a reunification receipt and acknowledge the return of the pet in its current condition.</li>
+            <li>Pay any previously agreed-upon fees or costs, if applicable (e.g., veterinary costs).</li>
+        </ul>
+        <p>If the Owner fails to communicate or reclaim their pet by the agreed-upon date or within 14 days of non-contact, the PRC reserves the right to:</p>
+        <ul>
+            <li>Consider the pet abandoned under applicable state laws</li>
+            <li>Make alternative arrangements, including rehoming or placement for adoption</li>
+        </ul>
+        <p class="highlight" style="font-weight: bold;">The Owner releases the Pet Resource Center from liability in such cases</p>
+
+        <h3>Liability & Release</h3>
+        <p>The Owner understands that:</p>
+        <ul>
+            <li>The PRC and its volunteers will act in the pet's best interest at all times.</li>
+            <li>The PRC is not liable for illness, injury, or death except in cases of gross negligence.</li>
+            <li>This Agreement does not transfer ownership unless expressly stated in writing.</li>
+            <li>Confidentiality</li>
+        </ul>
+        <p>All personal and identifying information shared by the Owner will be treated with respect and confidentiality and will only be shared with those directly involved in care or case management. The Owner and Foster will not be provided with each others contact information, address, etc.</p>
+
+        <h3>Emergency Contact</h3>
+        <div class="inline-group">
+            <div><label>Name:</label><input type="text" id="em_name"></div>
+            <div><label>Phone:</label><input type="tel" id="em_phone"></div>
+        </div>
+        <div class="form-group">
+            <label>Address:</label><input type="text" id="em_address">
+        </div>
+
+        <h3>Agreement and Signatures</h3>
+        <p>By signing below, both parties agree to uphold the responsibilities outlined above and to work collaboratively toward reunification of the pet(s).</p>
+        
+        <div class="signatures">
+            <div class="sig-box">
+                <div class="form-group">
+                    <label>Owner Name (Print):</label><input type="text" id="owner_print">
+                </div>
+                <div class="signature-container">
+                    <label>Owner Signature:</label>
+                    <canvas id="owner-sig" class="signature-pad"></canvas>
+                    <button type="button" class="btn-clear" onclick="clearCanvas('owner-sig')">Clear Signature</button>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Date:</label><input type="date" id="owner_date">
+                </div>
+            </div>
+            <div class="sig-box">
+                <div class="form-group">
+                    <label>Pet Resource Center Representative Name (Print):</label><input type="text" id="rep_print">
+                </div>
+                <div class="form-group">
+                    <label>Title:</label><input type="text" id="rep_title">
+                </div>
+                <div class="signature-container">
+                    <label>Signature:</label>
+                    <canvas id="rep-sig" class="signature-pad"></canvas>
+                    <button type="button" class="btn-clear" onclick="clearCanvas('rep-sig')">Clear Signature</button>
+                </div>
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Date:</label><input type="date" id="rep_date">
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
+    </form>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAspb1JkG1igquVsMgk28PwGZC5LEyUkRA",
+      authDomain: "adoptions-pager.firebaseapp.com",
+      databaseURL: "https://adoptions-pager-default-rtdb.firebaseio.com",
+      projectId: "adoptions-pager",
+      storageBucket: "adoptions-pager.firebasestorage.app",
+      messagingSenderId: "601826450603",
+      appId: "1:601826450603:web:4d54a4c88bfa552e242bee",
+      measurementId: "G-T0622DTKSK"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    function setupCanvas(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = 150;
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#000';
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function getMousePos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+        }
+        function getTouchPos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            return { x: evt.touches[0].clientX - rect.left, y: evt.touches[0].clientY - rect.top };
+        }
+
+        canvas.addEventListener('mousedown', (e) => { isDrawing = true; ctx.beginPath(); const pos = getMousePos(e); ctx.moveTo(pos.x, pos.y); });
+        canvas.addEventListener('mousemove', (e) => { if (isDrawing) { const pos = getMousePos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); } });
+        canvas.addEventListener('mouseup', () => { isDrawing = false; });
+        canvas.addEventListener('mouseout', () => { isDrawing = false; });
+        
+        canvas.addEventListener('touchstart', (e) => { e.preventDefault(); isDrawing = true; ctx.beginPath(); const pos = getTouchPos(e); ctx.moveTo(pos.x, pos.y); }, { passive: false });
+        canvas.addEventListener('touchmove', (e) => { e.preventDefault(); if (isDrawing) { const pos = getTouchPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); } }, { passive: false });
+        canvas.addEventListener('touchend', (e) => { e.preventDefault(); isDrawing = false; }, { passive: false });
+    }
+
+    window.clearCanvas = function(canvasId) {
+        const canvas = document.getElementById(canvasId);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => { setupCanvas('owner-sig'); setupCanvas('rep-sig'); }, 200);
+    });
+
+    document.getElementById('ownerForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.textContent = 'Submitting...';
+        submitBtn.disabled = true;
+
+        const data = {
+            timestamp: Date.now(),
+            owner_name: document.getElementById('owner_name').value || '',
+            phone: document.getElementById('phone').value || '',
+            email: document.getElementById('email').value || '',
+            dl_number: document.getElementById('dl_number').value || '',
+            address: document.getElementById('address').value || '',
+            pet1: {
+                name: document.getElementById('pet1_name').value || '', breed: document.getElementById('pet1_breed').value || '', age: document.getElementById('pet1_age').value || '',
+                sex: document.querySelector('input[name="pet1_sex"]:checked')?.value || '', spayed: document.getElementById('pet1_spayed').checked, microchip: document.getElementById('pet1_microchip').value || '', meds: document.getElementById('pet1_meds').value || '', behavior: document.getElementById('pet1_behavior').value || ''
+            },
+            pet2: {
+                name: document.getElementById('pet2_name').value || '', breed: document.getElementById('pet2_breed').value || '', age: document.getElementById('pet2_age').value || '',
+                sex: document.querySelector('input[name="pet2_sex"]:checked')?.value || '', spayed: document.getElementById('pet2_spayed').checked, microchip: document.getElementById('pet2_microchip').value || '', meds: document.getElementById('pet2_meds').value || '', behavior: document.getElementById('pet2_behavior').value || ''
+            },
+            pet3: {
+                name: document.getElementById('pet3_name').value || '', breed: document.getElementById('pet3_breed').value || '', age: document.getElementById('pet3_age').value || '',
+                sex: document.querySelector('input[name="pet3_sex"]:checked')?.value || '', spayed: document.getElementById('pet3_spayed').checked, microchip: document.getElementById('pet3_microchip').value || '', meds: document.getElementById('pet3_meds').value || '', behavior: document.getElementById('pet3_behavior').value || ''
+            },
+            services: {
+                foster: document.getElementById('service_foster').checked, vet: document.getElementById('service_vet').checked, food: document.getElementById('service_food').checked, behavior: document.getElementById('service_behavior').checked, other: document.getElementById('service_other').value || ''
+            },
+            fees: document.getElementById('fees').value || '',
+            start_date: document.getElementById('start_date').value || '',
+            end_date: document.getElementById('end_date').value || '',
+            medical_cost_limit: document.getElementById('medical_cost_limit').value || '',
+            owner_initials: document.getElementById('owner_initials').value || '',
+            em_name: document.getElementById('em_name').value || '',
+            em_phone: document.getElementById('em_phone').value || '',
+            em_address: document.getElementById('em_address').value || '',
+            owner_print: document.getElementById('owner_print').value || '',
+            owner_date: document.getElementById('owner_date').value || '',
+            rep_print: document.getElementById('rep_print').value || '',
+            rep_title: document.getElementById('rep_title').value || '',
+            rep_date: document.getElementById('rep_date').value || '',
+            owner_signature: document.getElementById('owner-sig').toDataURL(),
+            rep_signature: document.getElementById('rep-sig').toDataURL(),
+        };
+
+        push(ref(db, 'ownerParticipationAgreements'), data)
+            .then(() => {
+                alert('Success! Sent to the Dashboard.');
+                document.getElementById('ownerForm').reset();
+                clearCanvas('owner-sig'); clearCanvas('rep-sig');
+            })
+            .catch((err) => { console.error('Firebase error:', err); alert('Error submitting: ' + err.message); })
+            .finally(() => { submitBtn.textContent = 'Submit Application to Pager'; submitBtn.disabled = false; });
+    });
+</script>
+</body>
+</html>
